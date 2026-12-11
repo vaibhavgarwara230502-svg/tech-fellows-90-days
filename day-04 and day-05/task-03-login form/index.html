@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Login Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="login-container">
+        <header>
+            <h1>Practice Login Form</h1>
+        </header>
+
+        <p id="practice-note">
+            Practice only. Do not enter real credentials. Email and password are required;
+            this static form does not send or save information.
+        </p>
+
+        <form id="login-form">
+            <label for="email">Email (required)</label>
+            <input
+                type="email"
+                id="email"
+                autocomplete="off"
+                aria-describedby="practice-note"
+                required
+            >
+
+            <label for="password">Password (required)</label>
+            <input
+                type="password"
+                id="password"
+                autocomplete="off"
+                aria-describedby="practice-note"
+                required
+            >
+
+            <div class="remember">
+                <input type="checkbox" id="remember">
+                <label for="remember">Remember Me</label>
+            </div>
+
+            <button id="test-form" type="button">Test the practice form</button>
+            <p id="form-status" role="status" aria-live="polite"></p>
+
+            <a href="../task-02-portfolio/index.html" class="portfolio-link">Return to my portfolio</a>
+        </form>
+    </main>
+
+    <script>
+        const practiceForm = document.querySelector("#login-form");
+
+        document.querySelector("#test-form").addEventListener("click", () => {
+            if (!practiceForm.reportValidity()) {
+                return;
+            }
+
+            document.querySelector("#form-status").textContent =
+                "Practice only: no information was sent or saved.";
+        });
+    </script>
+
+</body>
+</html>
